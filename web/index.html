@@ -1,12 +1,152 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Título de la página</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vulnera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1>Hola, mundo</h1>
-  <p>Este es el contenido visible de la página.</p>
+
+  <header>
+    <div class="caja">
+
+      <h1 class="logo">VULNERA</h1>
+      <p class="frase">Análisis de seguridad web en la nube</p>
+      <span class="etapa">Fase 1 · Planificación inicial</span>
+
+      <nav class="menu">
+        <button data-abre="descripcion" class="elegido">Descripción</button>
+        <button data-abre="justificacion">Justificación</button>
+        <button data-abre="objetivos">Objetivos</button>
+        <button data-abre="tecnologias">Tecnologías</button>
+        <button data-abre="funcionalidades">Funcionalidades</button>
+        <button data-abre="planificacion">Planificación</button>
+        <button data-abre="estado">Estado</button>
+        <button data-abre="diseno">Diseño técnico</button>
+        <button data-abre="cambios">Cambios</button>
+        <button data-abre="enlaces">Enlaces</button>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="caja">
+
+    <section id="descripcion" class="apartado visible">
+      <h2>Descripción</h2>
+      <p>Vulnera es una plataforma en la nube que analiza la seguridad de un sitio web, detecta fallos de configuración y explica cómo corregirlos. El usuario introduce una dirección y recibe un informe en el que cada hallazgo incluye la evidencia encontrada, su gravedad, el motivo del riesgo y una recomendación.</p>
+    </section>
+
+    <section id="justificacion" class="apartado">
+      <h2>Justificación</h2>
+      <p>Muchas empresas pequeñas publican sitios web sin una auditoría de seguridad previa. Esto provoca errores de configuración básicos y evitables: cabeceras de seguridad ausentes, cookies sin los flags adecuados o certificados TLS débiles o caducados.</p>
+      <p>El problema no es solo la falta de auditorías. Las herramientas profesionales, como Nessus o Qualys, tienen licencias demasiado caras para una pequeña empresa, y las gratuitas, como OWASP ZAP o Nikto, funcionan de forma aislada, sin panel centralizado ni histórico.</p>
+    </section>
+
+    <section id="objetivos" class="apartado">
+      <h2>Objetivos</h2>
+      <p>Vulnera no pretende sustituir a esas herramientas, sino ofrecer una capa accesible y centralizada, con un panel web con login, resultados claros y recomendaciones comprensibles.</p>
+      <ul>
+        <li>Detectar al menos seis tipos de fallos de configuración en un sitio web.</li>
+        <li>Generar para cada hallazgo un informe con evidencia, severidad, referencia OWASP/CWE y recomendación.</li>
+        <li>Guardar usuarios, proyectos y escaneos en una base de datos y conservar el histórico.</li>
+        <li>Ofrecer un panel web con login seguro, en inglés con selector de idioma EN/ES.</li>
+        <li>Desplegar la plataforma en AWS con una red segmentada, HTTPS, copias de seguridad y monitorización.</li>
+      </ul>
+    </section>
+
+    <section id="tecnologias" class="apartado">
+      <h2>Tecnologías</h2>
+      <p>El motor de análisis, la API y el CLI están escritos en <strong>Python</strong>, por su cantidad de librerías para peticiones HTTP, análisis TLS y parseo de HTML. La API usa <strong>FastAPI</strong>, rápido de desarrollar y con documentación automática. Los datos se guardan en <strong>PostgreSQL</strong>, por su solidez con las relaciones entre tablas y su soporte de JSON. El panel web es ligero, con <strong>HTML, CSS y JavaScript</strong>.</p>
+      <p>La infraestructura se despliega en <strong>AWS</strong> sobre <strong>Ubuntu Server</strong>, con <strong>Nginx</strong> como reverse proxy y HTTPS mediante <strong>Let’s Encrypt</strong>. Las pruebas se hacen contra <strong>DVWA</strong> y <strong>OWASP Juice Shop</strong> en un laboratorio aislado. El trabajo se organiza con <strong>Git</strong>, <strong>GitHub</strong> y <strong>Jira</strong>.</p>
+    </section>
+
+    <section id="funcionalidades" class="apartado">
+      <h2>Funcionalidades</h2>
+      <ul>
+        <li>Análisis de una URL: cabeceras, cookies, TLS, banners de servidor, formularios sin protección CSRF y directorios expuestos.</li>
+        <li>Informe por hallazgo con evidencia, severidad, referencia OWASP/CWE y recomendación.</li>
+        <li>Login seguro, proyectos por usuario e histórico de escaneos en la nube.</li>
+        <li>Comparación entre dos escaneos de un mismo proyecto.</li>
+        <li>Panel web oscuro y minimalista, con selector EN/ES, y CLI con salida limpia.</li>
+        <li>Escaneos programados y despliegue en AWS con copias de seguridad y monitorización.</li>
+      </ul>
+    </section>
+
+    <section id="planificacion" class="apartado">
+      <h2>Planificación</h2>
+      <p>El proyecto sigue seis fases: planificación inicial, análisis y diseño, desarrollo, pruebas, despliegue y mantenimiento. El detalle de cada tarea está en Jira.</p>
+      <ul>
+        <li><strong>v0.1 (MVP):</strong> CLI con tres checks, a mediados de diciembre de 2026.</li>
+        <li><strong>v0.2:</strong> motor completo con tests, a finales de enero de 2027.</li>
+        <li><strong>v0.3:</strong> API con login y base de datos, a principios de marzo.</li>
+        <li><strong>v0.4:</strong> panel web con selector de idioma, a finales de marzo.</li>
+        <li><strong>v1.0:</strong> despliegue completo en AWS, a mediados de mayo.</li>
+      </ul>
+    </section>
+
+    <section id="estado" class="apartado">
+      <h2>Estado actual</h2>
+      <p><strong>Fase 1: planificación inicial.</strong> El anteproyecto está redactado y el tablero de Jira y el repositorio están creados. Quedan por completar la planificación de tareas, el diagrama de AWS y los prototipos.</p>
+    </section>
+
+    <section id="diseno" class="apartado">
+      <h2>Diseño técnico</h2>
+      <ul>
+        <li>Modelo Entidad-Relación <span class="suave">(pendiente de enlazar)</span></li>
+        <li>Prototipo de interfaz <span class="suave">(pendiente de enlazar)</span></li>
+        <li>Arquitectura de red en AWS <span class="suave">(en elaboración)</span></li>
+      </ul>
+    </section>
+
+    <section id="cambios" class="apartado">
+      <h2>Registro de cambios</h2>
+
+      <article class="entrada">
+        <time datetime="2026-11-17">17 de noviembre de 2026</time>
+        Primera versión de la página del proyecto con la descripción, los objetivos, las tecnologías y la planificación.
+      </article>
+
+    </section>
+
+    <section id="enlaces" class="apartado">
+      <h2>Enlaces</h2>
+      <ul>
+        <li><a href="https://github.com/ajosmarvaz-cmyk/VULNERA_es">Repositorio de GitHub</a></li>
+        <li><a href="https://joseantoniomartinezvazquez.atlassian.net/jira/software/projects/VUL/list">Tablero de Jira</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="caja pie">
+      <p><strong>Aviso legal.</strong> Vulnera solo debe utilizarse sobre sitios web propios o con autorización expresa de su propietario. El autor no se hace responsable del uso indebido de la herramienta.</p>
+      <p>© 2026 Vulnera · José Antonio</p>
+    </div>
+  </footer>
+
+  <script>
+
+    const botones = document.querySelectorAll(".menu button");
+    const apartados = document.querySelectorAll(".apartado");
+
+    botones.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+
+        botones.forEach(function (b) { b.classList.remove("elegido"); });
+        apartados.forEach(function (a) { a.classList.remove("visible"); });
+
+        boton.classList.add("elegido");
+        document.getElementById(boton.dataset.abre).classList.add("visible");
+      });
+    });
+
+  </script>
+
 </body>
 </html>
