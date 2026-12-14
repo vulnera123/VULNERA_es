@@ -66,7 +66,7 @@ El proyecto sigue seis fases: planificación inicial, análisis y diseño, desar
 ## 🔗 Enlaces
 
 - 📌 [Tablero de Jira](https://joseantoniomartinezvazquez.atlassian.net/jira/software/projects/VUL/list)
-- 🌍 [Web del proyecto](https://ajosmarvaz-cmyk.github.io/VULNERA_es/)
+- 🌍 [Web del proyecto](https://github.com/vulnera123/VULNERA_es/)
 
 ---
 
