@@ -1,6 +1,6 @@
 import requests
 
-USER_AGENT = "Vulnera/0.1 (analisis de seguridad; +https://github.com/ajosmarvaz-cmyk/VULNERA_es)"
+USER_AGENT = "Vulnera/0.1 (analisis de seguridad; +https://github.com/vulnera123/VULNERA_es)"
 TIMEOUT = 10
 
 
